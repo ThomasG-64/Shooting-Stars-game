@@ -4,8 +4,7 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public int speed = 15;
-    public GameObject Explosion;
+    public int speed = 1;
     // Start is called before the first frame update
     void Start()
     {
@@ -15,10 +14,10 @@ public class Bullet : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.Translate(Vector3.up * speed * Time.deltaTime);
+        transform.Translate(Vector2.up * speed * Time.deltaTime);
         Destroy(gameObject, 5f);
     }
-    private void OnTriggerEnter(Collider collision)
+    private void OnTriggerEnter2D(Collider collision)
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
