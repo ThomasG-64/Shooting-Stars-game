@@ -22,10 +22,8 @@ public class Bullet : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-
-            GameObject Explosion1 = Instantiate(Explosion, collision.gameObject.transform.position, collision.gameObject.transform.rotation);
             Destroy(collision.gameObject, 0f);
-            Destroy(Explosion1, 0.9f);
+            Destroy(gameObject);
         }
     }
 }
