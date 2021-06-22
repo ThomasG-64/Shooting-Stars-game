@@ -23,9 +23,7 @@ public class Bullet : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Enemy"))
         {
-
-            Destroy(collision.gameObject, 0f);
-            Destroy(gameObject);
+            collision.gameObject.GetComponent<Enemy>().health -= 1;
         }
     }
 }

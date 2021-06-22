@@ -1,0 +1,82 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class EnemySpawner : MonoBehaviour
+{
+    public int maxWidth;
+    public int maxHeight;
+    public List<GameObject> enemies = new List<GameObject>();
+    public float timeBetweenSpawn;
+    float timePassed;
+    public Vector3 spawnPos = new Vector3 (0,0,0);
+    public Vector2 destinationPos;
+    System.Random random = new System.Random();
+    // Start is called before the first frame update
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (timePassed >= timeBetweenSpawn)
+        {
+            SpawnEnemy();
+        }
+    }
+
+    void FixedUpdate()
+    {
+        timePassed += 0.02F;
+    }
+
+    void SpawnEnemy()
+    {
+        timePassed = 0.0F;
+        /*determine if its on the sides or top / bottom */
+        bool onSides = random.NextDouble() > 0.5;
+        bool goAcross = random.NextDouble() > 0.5;
+        if (onSides)
+        {
+            int width = (random.Next(0, 1) * 2 - 1) * maxWidth;
+            int height = random.Next(-maxHeight, maxHeight);
+            spawnPos = new Vector3(width + this.transform.position.x, height + this.transform.position.y, 0);
+            if (goAcross)
+            {
+                height = random.Next(-maxHeight, maxHeight);
+                destinationPos = new Vector2(-width + this.transform.position.x, height + this.transform.position.y);
+            }
+            else
+            {
+                width = random.Next(-maxWidth, maxWidth);
+                height = (random.Next(0, 1) * 2 - 1) * maxHeight;
+                destinationPos = new Vector2(width + this.transform.position.x, height + this.transform.position.y);
+            }
+        }
+        else
+        {
+            int width = random.Next(-maxWidth, maxWidth);
+            int height = (random.Next(0, 1) * 2 - 1) * maxHeight;
+            spawnPos = new Vector3(width + this.transform.position.x, height + this.transform.position.y, 0);
+
+            if (goAcross)
+            {
+                width = random.Next(-maxWidth, maxWidth);
+                destinationPos = new Vector2(width + this.transform.position.x, -height + this.transform.position.y);
+            }
+            else
+            {
+                width = (random.Next(0, 1) * 2 - 1) * maxWidth;
+                height = random.Next(-maxHeight, maxHeight);
+                destinationPos = new Vector2(width + this.transform.position.x, height + this.transform.position.y);
+            }
+        }
+
+        GameObject enemy = Instantiate(enemies[random.Next(0, enemies.Count)], spawnPos, Quaternion.identity);
+        enemy.GetComponent<Enemy>().destination = destinationPos;
+
+
+    }
+}
