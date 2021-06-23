@@ -11,17 +11,19 @@ public class EnemySpawner : MonoBehaviour
     float timePassed;
     public Vector3 spawnPos = new Vector3 (0,0,0);
     public Vector2 destinationPos;
+    GameObject gameManager;
     System.Random random = new System.Random();
+
     // Start is called before the first frame update
     void Start()
     {
-        
+        gameManager = GameObject.Find("Game Manager");
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (timePassed >= timeBetweenSpawn)
+        if (timePassed >= timeBetweenSpawn && gameManager.GetComponent<GameManagement>().gameRunning == true)
         {
             SpawnEnemy();
         }

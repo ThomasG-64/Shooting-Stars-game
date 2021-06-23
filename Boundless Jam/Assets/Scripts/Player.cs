@@ -10,10 +10,13 @@ public class Player : MonoBehaviour
     public float DashSpeed;
     public Vector2 DashDestination;
     public bool Dashing;
+    public int health = 2;
+    public Animator animator;
+    public GameObject gameManager;
     // Start is called before the first frame update
     void Start()
     {
-        
+        gameManager = GameObject.Find("Game Manager");
     }
 
     // Update is called once per frame
@@ -26,6 +29,7 @@ public class Player : MonoBehaviour
             if (new Vector2 (this.transform.position.x, this.transform.position.y) == DashDestination)
             {
                 Dashing = false;
+                animator.SetBool("Dashing", false);
             }
         }
         
@@ -42,5 +46,12 @@ public class Player : MonoBehaviour
         float xpos = DashDistance * Mathf.Cos(Mathf.PI * (this.transform.localEulerAngles.z + 90) / 180) + this.transform.position.x;
         DashDestination = new Vector2(xpos, ypos);
         Dashing = true;
+        animator.SetBool("Dashing", true);
+    }
+
+    public void GameOver()
+    {
+        Destroy(gameObject);
+        gameManager.GetComponent<GameManagement>().GameOver();
     }
 }
