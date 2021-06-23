@@ -26,14 +26,25 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float step = speed * Time.deltaTime;
-        transform.position = Vector3.MoveTowards(this.transform.position, destination, step);
-        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
-
         if (gameManager.GetComponent<GameManagement>().gameRunning == false)
         {
             speed = 0.0F;
         }
+
+
+        float step = speed * Time.deltaTime;
+        transform.position = Vector3.MoveTowards(this.transform.position, destination, step);
+        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
+
+        if (canShoot == true && distanceToPlayer <= shootRadius)
+        {
+            transform.up = player.transform.position - transform.position;
+        }
+        else
+        {
+            transform.up = destination - transform.position;
+        }
+
 
         if (new Vector3(this.transform.position.x, this.transform.position.y, 0) == destination)
         {
@@ -44,14 +55,7 @@ public class Enemy : MonoBehaviour
         {
             Shoot();
         }
-        if (canShoot == true && distanceToPlayer <= shootRadius)
-        {
-            transform.up = player.transform.position - transform.position;
-        }
-        else
-        {
-            transform.up = destination - transform.position;
-        }
+        
     }
 
     public void DestroySelf()

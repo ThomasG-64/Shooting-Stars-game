@@ -25,7 +25,7 @@ public class Bullet : MonoBehaviour
     {
         
         transform.Translate(Vector2.up * speed * Time.deltaTime);
-        Destroy(gameObject, 5f);
+        Destroy(gameObject, 2f);
 
         if (gameManager.GetComponent<GameManagement>().gameRunning == false)
         {
