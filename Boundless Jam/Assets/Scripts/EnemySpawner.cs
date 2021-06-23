@@ -42,7 +42,7 @@ public class EnemySpawner : MonoBehaviour
         bool goAcross = random.NextDouble() > 0.5;
         if (onSides)
         {
-            int posOrNeg = (random.Next(0, 1) * 2) - 1;
+            int posOrNeg = (random.Next(0, 2) * 2) - 1;
             Debug.Log(posOrNeg);
             int width =  posOrNeg * maxWidth;
             int height = random.Next(-maxHeight, maxHeight);

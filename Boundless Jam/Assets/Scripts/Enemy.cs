@@ -17,7 +17,7 @@ public class Enemy : MonoBehaviour
     float timePassed;
  
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         gameManager = GameObject.Find("Game Manager");
         player = GameObject.Find("Main Ship");

@@ -10,13 +10,15 @@ public class Player : MonoBehaviour
     public float DashSpeed;
     public Vector2 DashDestination;
     public bool Dashing;
-    public int health = 2;
+    public int maxHealth = 2;
+    [HideInInspector] public int health;
     public Animator animator;
     public GameObject gameManager;
     // Start is called before the first frame update
     void Start()
     {
         gameManager = GameObject.Find("Game Manager");
+        health = maxHealth;
     }
 
     // Update is called once per frame

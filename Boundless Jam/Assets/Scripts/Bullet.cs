@@ -2,17 +2,23 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+
 public class Bullet : MonoBehaviour
 {
 
     public bool enemy;
     public float speed;
+    GameObject gameManager;
     // Start is called before the first frame update
     void Start()
     {
         
     }
 
+    void Awake()
+    {
+        gameManager = GameObject.Find("Game Manager");
+    }
 
     // Update is called once per frame
     void Update()
@@ -20,6 +26,12 @@ public class Bullet : MonoBehaviour
         
         transform.Translate(Vector2.up * speed * Time.deltaTime);
         Destroy(gameObject, 5f);
+
+        if (gameManager.GetComponent<GameManagement>().gameRunning == false)
+        {
+            speed = 0.0F;
+        }
+
     }
     
     private void OnTriggerEnter2D(Collider2D collision)
