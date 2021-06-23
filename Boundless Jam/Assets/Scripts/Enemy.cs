@@ -9,10 +9,18 @@ public class Enemy : MonoBehaviour
     public Vector3 destination;
     public float speed = 3.0F;
     public GameObject gameManager;
+    public GameObject bullet;
+    public GameObject player;
+    public float shootRadius;
+    public float bulletSpeed;
+    public float timeBetweenShots;
+    float timePassed;
+ 
     // Start is called before the first frame update
     void Start()
     {
         gameManager = GameObject.Find("Game Manager");
+        player = GameObject.Find("Main Ship");
     }
 
     // Update is called once per frame
@@ -20,7 +28,7 @@ public class Enemy : MonoBehaviour
     {
         float step = speed * Time.deltaTime;
         transform.position = Vector3.MoveTowards(this.transform.position, destination, step);
-        transform.up = destination - transform.position;
+        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
 
         if (gameManager.GetComponent<GameManagement>().gameRunning == false)
         {
@@ -31,6 +39,19 @@ public class Enemy : MonoBehaviour
         {
             DestroySelf();
         }
+
+        if (canShoot == true && timePassed >= timeBetweenShots && distanceToPlayer <= shootRadius)
+        {
+            Shoot();
+        }
+        if (canShoot == true && distanceToPlayer <= shootRadius)
+        {
+            transform.up = player.transform.position - transform.position;
+        }
+        else
+        {
+            transform.up = destination - transform.position;
+        }
     }
 
     public void DestroySelf()
@@ -40,14 +61,25 @@ public class Enemy : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("Hit something");
+ 
         if (collision.gameObject.CompareTag("Player"))
         {
-            Debug.Log("Hit a player");
+   
             collision.gameObject.GetComponent<Player>().health -= 1;
             collision.gameObject.GetComponent<Animator>().SetInteger("Health", collision.gameObject.GetComponent<Player>().health);
             Destroy(gameObject, 0f);
         }
     }
 
+    void Shoot()
+    {
+        timePassed = 0.0F;
+        GameObject newBullet = Instantiate(bullet, this.transform.position, this.transform.rotation);
+        newBullet.GetComponent<Bullet>().enemy = true;
+        newBullet.GetComponent<Bullet>().speed = bulletSpeed;
+    }
+    void FixedUpdate()
+    {
+        timePassed += 0.02F;
+    }
 }

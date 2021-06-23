@@ -51,7 +51,7 @@ public class Player : MonoBehaviour
 
     public void GameOver()
     {
-        Destroy(gameObject);
+        Debug.Log("Game over (for the player)");
         gameManager.GetComponent<GameManagement>().GameOver();
     }
 }

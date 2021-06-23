@@ -10,11 +10,11 @@ GameObject:
   m_Component:
   - component: {fileID: 6798305229839845442}
   - component: {fileID: 8793123764588407308}
-  - component: {fileID: 5433455025705732472}
   - component: {fileID: -7548768289738492316}
   - component: {fileID: 60685771026881495}
+  - component: {fileID: 7852597613413314550}
   m_Layer: 0
-  m_Name: Bullet
+  m_Name: bullet
   m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84,19 +84,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &5433455025705732472
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7791148439959964494}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee862f9bb5180044aa3bec26da45ef23, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 15
 --- !u!61 &-7548768289738492316
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -144,3 +131,17 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &7852597613413314550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7791148439959964494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee862f9bb5180044aa3bec26da45ef23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemy: 0
+  speed: 15

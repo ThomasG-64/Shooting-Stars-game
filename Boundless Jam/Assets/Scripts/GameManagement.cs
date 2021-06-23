@@ -8,7 +8,7 @@ public class GameManagement : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        gameRunning = true;
     }
 
     // Update is called once per frame
@@ -19,6 +19,7 @@ public class GameManagement : MonoBehaviour
 
     public void GameOver()
     {
+        Debug.Log("Game Over");
         gameRunning = false;
     }
 }
