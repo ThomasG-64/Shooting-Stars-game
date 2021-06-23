@@ -10,7 +10,7 @@ Animator:
   m_GameObject: {fileID: 3107127519130983218}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a493f81c8985ee24db36a71d25fe980f, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -64,7 +64,7 @@ PrefabInstance:
     - target: {fileID: 2574580185342102437, guid: 5cd07d3ddb046974da50f34a040dd19d,
         type: 3}
       propertyPath: m_Offset.x
-      value: -0.004330963
+      value: -0.005959034
       objectReference: {fileID: 0}
     - target: {fileID: 2574580185342102437, guid: 5cd07d3ddb046974da50f34a040dd19d,
         type: 3}
@@ -74,12 +74,12 @@ PrefabInstance:
     - target: {fileID: 2574580185342102437, guid: 5cd07d3ddb046974da50f34a040dd19d,
         type: 3}
       propertyPath: m_Size.x
-      value: 0.34476972
+      value: 0.2513361
       objectReference: {fileID: 0}
     - target: {fileID: 2574580185342102437, guid: 5cd07d3ddb046974da50f34a040dd19d,
         type: 3}
       propertyPath: m_Size.y
-      value: 0.3106429
+      value: 0.2524473
       objectReference: {fileID: 0}
     - target: {fileID: 2574580185342102438, guid: 5cd07d3ddb046974da50f34a040dd19d,
         type: 3}

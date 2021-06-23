@@ -25,11 +25,6 @@ public class Enemy : MonoBehaviour
             speed = 0.0F;
         }
 
-        if (health <= 0)
-        {
-            DestroySelf();
-        }
-
         if (new Vector2(this.transform.position.x, this.transform.position.y) == destination)
         {
             DestroySelf();
