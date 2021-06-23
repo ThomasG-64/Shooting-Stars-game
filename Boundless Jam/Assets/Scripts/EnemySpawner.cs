@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public int maxWidth;
-    public int maxHeight;
+    public int maxWidth = 11;
+    public int maxHeight = 5;
     public List<GameObject> enemies = new List<GameObject>();
     public float timeBetweenSpawn;
     float timePassed;
