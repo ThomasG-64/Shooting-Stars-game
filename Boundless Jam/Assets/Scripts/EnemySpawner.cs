@@ -10,7 +10,7 @@ public class EnemySpawner : MonoBehaviour
     public float timeBetweenSpawn;
     float timePassed;
     public Vector3 spawnPos = new Vector3 (0,0,0);
-    public Vector2 destinationPos;
+    public Vector3 destinationPos;
     GameObject gameManager;
     System.Random random = new System.Random();
 
@@ -42,19 +42,21 @@ public class EnemySpawner : MonoBehaviour
         bool goAcross = random.NextDouble() > 0.5;
         if (onSides)
         {
-            int width = (random.Next(0, 1) * 2 - 1) * maxWidth;
+            int posOrNeg = (random.Next(0, 1) * 2) - 1;
+            Debug.Log(posOrNeg);
+            int width =  posOrNeg * maxWidth;
             int height = random.Next(-maxHeight, maxHeight);
             spawnPos = new Vector3(width + this.transform.position.x, height + this.transform.position.y, 0);
             if (goAcross)
             {
                 height = random.Next(-maxHeight, maxHeight);
-                destinationPos = new Vector2(-width + this.transform.position.x, height + this.transform.position.y);
+                destinationPos = new Vector3(-width + this.transform.position.x, height + this.transform.position.y, 0);
             }
             else
             {
                 width = random.Next(-maxWidth, maxWidth);
                 height = (random.Next(0, 1) * 2 - 1) * maxHeight;
-                destinationPos = new Vector2(width + this.transform.position.x, height + this.transform.position.y);
+                destinationPos = new Vector3(width + this.transform.position.x, height + this.transform.position.y, 0);
             }
         }
         else
@@ -66,13 +68,13 @@ public class EnemySpawner : MonoBehaviour
             if (goAcross)
             {
                 width = random.Next(-maxWidth, maxWidth);
-                destinationPos = new Vector2(width + this.transform.position.x, -height + this.transform.position.y);
+                destinationPos = new Vector3(width + this.transform.position.x, -height + this.transform.position.y, 0);
             }
             else
             {
                 width = (random.Next(0, 1) * 2 - 1) * maxWidth;
                 height = random.Next(-maxHeight, maxHeight);
-                destinationPos = new Vector2(width + this.transform.position.x, height + this.transform.position.y);
+                destinationPos = new Vector3(width + this.transform.position.x, height + this.transform.position.y, 0);
             }
         }
 

@@ -266,7 +266,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   buttonPressed: 0
   holdTime: 0
-  minHoldTime: 0.15
+  minHoldTime: 0.25
   player: {fileID: 1622102356}
 --- !u!1 &646328413
 GameObject:
@@ -700,6 +700,7 @@ GameObject:
   - component: {fileID: 1622102357}
   - component: {fileID: 1622102361}
   - component: {fileID: 1622102360}
+  - component: {fileID: 1622102363}
   - component: {fileID: 1622102362}
   m_Layer: 0
   m_Name: Main Ship
@@ -779,7 +780,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1622102356}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.008, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
@@ -837,7 +838,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.00079811737, y: 0.07504489}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -848,8 +849,24 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 0.21, y: 0.29}
+  m_Size: {x: 0.13816887, y: 0.114363}
   m_EdgeRadius: 0
+--- !u!58 &1622102363
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1622102356}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: -0.04}
+  serializedVersion: 2
+  m_Radius: 0.1
 --- !u!1 &1731654531
 GameObject:
   m_ObjectHideFlags: 0
@@ -982,7 +999,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.4584322, y: 0.5540948}
+  m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -993,7 +1010,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 17.808973, y: 10.056577}
+  m_Size: {x: 17.808973, y: 8.4728155}
   m_EdgeRadius: 0
 --- !u!114 &1912292432
 MonoBehaviour:
@@ -1007,13 +1024,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e79f0dd7df5a4ae45bf0794065cb0393, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxWidth: 10
-  maxHeight: 6
+  maxWidth: 12
+  maxHeight: 7
   enemies:
   - {fileID: 3107127519130983218, guid: 5a8086cedca33c946845d005002e284e, type: 3}
+  - {fileID: 3567554154534848895, guid: e007ae8356d40034dba943b63104690e, type: 3}
+  - {fileID: 8756823459644058685, guid: 44c8fb51ef2331a4a96512e094de8b2b, type: 3}
+  - {fileID: 2835943425695067870, guid: d52d8236cd8d5f84a8b52bd2ce4a3b44, type: 3}
   timeBetweenSpawn: 2
   spawnPos: {x: 0, y: 0, z: 0}
-  destinationPos: {x: 0, y: 0}
+  destinationPos: {x: 0, y: 0, z: 0}
 --- !u!4 &1912292433
 Transform:
   m_ObjectHideFlags: 0
@@ -1022,7 +1042,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1912292430}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.76, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}

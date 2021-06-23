@@ -6,7 +6,7 @@ public class Enemy : MonoBehaviour
 {
     public int health;
     public bool canShoot;
-    public Vector2 destination;
+    public Vector3 destination;
     public float speed = 3.0F;
     public GameObject gameManager;
     // Start is called before the first frame update
@@ -19,13 +19,15 @@ public class Enemy : MonoBehaviour
     void Update()
     {
         float step = speed * Time.deltaTime;
-        transform.position = Vector2.MoveTowards(this.transform.position, destination, step);
+        transform.position = Vector3.MoveTowards(this.transform.position, destination, step);
+        transform.up = destination - transform.position;
+
         if (gameManager.GetComponent<GameManagement>().gameRunning == false)
         {
             speed = 0.0F;
         }
 
-        if (new Vector2(this.transform.position.x, this.transform.position.y) == destination)
+        if (new Vector3(this.transform.position.x, this.transform.position.y, 0) == destination)
         {
             DestroySelf();
         }
