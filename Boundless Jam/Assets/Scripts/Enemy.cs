@@ -16,12 +16,14 @@ public class Enemy : MonoBehaviour
     public float timeBetweenShots;
     public int pointsValue;
     float timePassed;
+    public Animator animator;
  
     // Start is called before the first frame update
     void Awake()
     {
         gameManager = GameObject.Find("Game Manager");
         player = GameObject.Find("Main Ship");
+        animator = this.gameObject.GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -73,7 +75,8 @@ public class Enemy : MonoBehaviour
    
             collision.gameObject.GetComponent<Player>().health -= 1;
             collision.gameObject.GetComponent<Animator>().SetInteger("Health", collision.gameObject.GetComponent<Player>().health);
-            Destroy(gameObject, 0f);
+            health = 0;
+            animator.SetInteger("Health", health);
         }
     }
 
