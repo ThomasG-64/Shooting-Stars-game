@@ -61,8 +61,10 @@ public class EnemySpawner : MonoBehaviour
         }
         else
         {
+            int posOrNeg = (random.Next(0, 2) * 2) - 1;
+            Debug.Log(posOrNeg);
+            int height = posOrNeg * maxHeight;
             int width = random.Next(-maxWidth, maxWidth);
-            int height = (random.Next(0, 1) * 2 - 1) * maxHeight;
             spawnPos = new Vector3(width + this.transform.position.x, height + this.transform.position.y, 0);
 
             if (goAcross)
