@@ -6,14 +6,15 @@ public class Enemy : MonoBehaviour
 {
     public int health;
     public bool canShoot;
-    public Vector3 destination;
+    [HideInInspector] public Vector3 destination;
     public float speed = 3.0F;
-    public GameObject gameManager;
+    [HideInInspector] public GameObject gameManager;
     public GameObject bullet;
-    public GameObject player;
+    [HideInInspector] public GameObject player;
     public float shootRadius;
     public float bulletSpeed;
     public float timeBetweenShots;
+    public int pointsValue;
     float timePassed;
  
     // Start is called before the first frame update
@@ -48,7 +49,7 @@ public class Enemy : MonoBehaviour
 
         if (new Vector3(this.transform.position.x, this.transform.position.y, 0) == destination)
         {
-            DestroySelf();
+            Destroy(this.gameObject);
         }
 
         if (canShoot == true && timePassed >= timeBetweenShots && distanceToPlayer <= shootRadius)
@@ -61,6 +62,7 @@ public class Enemy : MonoBehaviour
     public void DestroySelf()
     {
         Destroy(this.gameObject);
+        gameManager.GetComponent<GameManagement>().score += pointsValue;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -85,5 +87,11 @@ public class Enemy : MonoBehaviour
     void FixedUpdate()
     {
         timePassed += 0.02F;
+    }
+
+    public void DisableShooting()
+    {
+        Debug.Log("I can't shoot");
+        canShoot = false;
     }
 }

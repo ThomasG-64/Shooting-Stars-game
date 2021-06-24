@@ -153,3 +153,4 @@ MonoBehaviour:
   shootRadius: 5
   bulletSpeed: 3
   timeBetweenShots: 1.75
+  pointsValue: 1

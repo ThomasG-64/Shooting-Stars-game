@@ -9,8 +9,8 @@ public class EnemySpawner : MonoBehaviour
     public List<GameObject> enemies = new List<GameObject>();
     public float timeBetweenSpawn;
     float timePassed;
-    public Vector3 spawnPos = new Vector3 (0,0,0);
-    public Vector3 destinationPos;
+    [HideInInspector] public Vector3 spawnPos = new Vector3 (0,0,0);
+    [HideInInspector] public Vector3 destinationPos;
     GameObject gameManager;
     System.Random random = new System.Random();
 
@@ -43,7 +43,6 @@ public class EnemySpawner : MonoBehaviour
         if (onSides)
         {
             int posOrNeg = (random.Next(0, 2) * 2) - 1;
-            Debug.Log(posOrNeg);
             int width =  posOrNeg * maxWidth;
             int height = random.Next(-maxHeight, maxHeight);
             spawnPos = new Vector3(width + this.transform.position.x, height + this.transform.position.y, 0);
@@ -62,7 +61,6 @@ public class EnemySpawner : MonoBehaviour
         else
         {
             int posOrNeg = (random.Next(0, 2) * 2) - 1;
-            Debug.Log(posOrNeg);
             int height = posOrNeg * maxHeight;
             int width = random.Next(-maxWidth, maxWidth);
             spawnPos = new Vector3(width + this.transform.position.x, height + this.transform.position.y, 0);
