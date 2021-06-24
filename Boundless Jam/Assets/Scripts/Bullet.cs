@@ -23,9 +23,12 @@ public class Bullet : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (gameManager.GetComponent<GameManagement>().frozen == false || enemy == false)
+        {
+            transform.Translate(Vector2.up * speed * Time.deltaTime);
+            Destroy(gameObject, 2f);
+        }
         
-        transform.Translate(Vector2.up * speed * Time.deltaTime);
-        Destroy(gameObject, 2f);
 
         if (gameManager.GetComponent<GameManagement>().gameRunning == false)
         {

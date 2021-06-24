@@ -146,6 +146,7 @@ MonoBehaviour:
   health: 1
   canShoot: 0
   destination: {x: 0, y: 0, z: 0}
+  startingSpeed: 3
   speed: 2.5
   gameManager: {fileID: 0}
   bullet: {fileID: 0}
@@ -154,3 +155,5 @@ MonoBehaviour:
   bulletSpeed: 3
   timeBetweenShots: 1.75
   pointsValue: 50
+  animator: {fileID: 0}
+  frozenColor: {r: 0.48584908, g: 0.96209043, b: 1, a: 1}

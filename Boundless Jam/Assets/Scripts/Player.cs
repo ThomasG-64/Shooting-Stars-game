@@ -11,7 +11,7 @@ public class Player : MonoBehaviour
     public Vector2 DashDestination;
     public bool Dashing;
     public int maxHealth = 2;
-    [HideInInspector] public int health;
+    public int health;
     public Animator animator;
     public GameObject gameManager;
     // Start is called before the first frame update

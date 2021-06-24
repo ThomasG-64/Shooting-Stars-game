@@ -8,9 +8,12 @@ public class EnemySpawner : MonoBehaviour
     public int maxHeight = 5;
     public List<GameObject> enemies = new List<GameObject>();
     public float timeBetweenSpawn;
+
     float timePassed;
     [HideInInspector] public Vector3 spawnPos = new Vector3 (0,0,0);
     [HideInInspector] public Vector3 destinationPos;
+    
+
     GameObject gameManager;
     System.Random random = new System.Random();
 
@@ -23,7 +26,7 @@ public class EnemySpawner : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (timePassed >= timeBetweenSpawn && gameManager.GetComponent<GameManagement>().gameRunning == true)
+        if (timePassed >= timeBetweenSpawn && gameManager.GetComponent<GameManagement>().gameRunning == true && gameManager.GetComponent<GameManagement>().frozen == false)
         {
             SpawnEnemy();
         }

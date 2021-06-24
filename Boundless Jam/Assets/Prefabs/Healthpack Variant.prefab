@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3620510298396429263
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1683295097628175152, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Name
+      value: Healthpack Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 0.24575974
+      objectReference: {fileID: 0}
+    - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 0.9339623
+      objectReference: {fileID: 0}
+    - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 0.16300285
+      objectReference: {fileID: 0}
+    - target: {fileID: 9028867396327532956, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: Healthpack
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 324c19eb657fde1468756102f3b0c459, type: 3}
