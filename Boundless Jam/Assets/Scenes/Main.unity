@@ -313,7 +313,7 @@ BoxCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.073952675, y: -0.0739727}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -324,7 +324,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 16.119205, y: 8.1268}
+  m_Size: {x: 14.122501, y: 7.535016}
   m_EdgeRadius: 0
 --- !u!114 &74301654
 MonoBehaviour:
@@ -343,8 +343,8 @@ MonoBehaviour:
   - {fileID: 4016619607864923965, guid: ae3994477c6f09e4a835e483165ad974, type: 3}
   - {fileID: 4016619607864923965, guid: ae3994477c6f09e4a835e483165ad974, type: 3}
   - {fileID: 2693963012462125311, guid: ff3865f6eb4f86e49b1a248b083a044b, type: 3}
-  maxHeight: 6
-  maxWidth: 3
+  maxHeight: 3
+  maxWidth: 6
   timeBetweenSpawn: 10
   timePassed: 0
   spawning: 1
@@ -803,7 +803,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1429045274}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.07112789, y: -0.30799994, z: -10}
+  m_LocalPosition: {x: -0.071156025, y: -0.30799994, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
@@ -1266,7 +1266,7 @@ MonoBehaviour:
     ModeOverride: 0
     LensShift: {x: 0, y: 0}
     GateFit: 2
-    m_SensorSize: {x: 1.7782178, y: 1}
+    m_SensorSize: {x: 1.7789203, y: 1}
   m_Transitions:
     m_BlendHint: 0
     m_InheritPosition: 0
@@ -1283,7 +1283,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1678923976}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.07112789, y: -0.30799994, z: -10}
+  m_LocalPosition: {x: -0.071156025, y: -0.30799994, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 1595418759}

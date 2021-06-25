@@ -10,15 +10,18 @@ public class Powerup : MonoBehaviour
     [HideInInspector] public GameObject gameManager;
     [HideInInspector] public GameObject powerUpSpawner;
     public float useTime;
+    public float timeAlive;
+    Animator animator;
     // Start is called before the first frame update
     void Start()
     {
         gameManager = GameObject.Find("Game Manager");
         powerUpSpawner = GameObject.Find("Power Up Spawner");
+        animator = this.gameObject.GetComponent<Animator>();
     }
     void Awake()
     {
-        
+        Destroy(this.gameObject, timeAlive);
     }
     // Update is called once per frame
     void Update()
@@ -30,6 +33,7 @@ public class Powerup : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            animator.SetTrigger("Use");
             if (Healthpack)
             {
                 collision.gameObject.GetComponent<Player>().health += 1;

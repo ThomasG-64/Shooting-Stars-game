@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1900173552074689529}
   - component: {fileID: 6448231207922590735}
   - component: {fileID: 9028867396327532956}
+  - component: {fileID: 1039663292056581793}
   m_Layer: 0
   m_Name: PowerUp
   m_TagString: Untagged
@@ -147,4 +148,25 @@ MonoBehaviour:
   Shield: 0
   Freeze: 0
   gameManager: {fileID: 0}
+  powerUpSpawner: {fileID: 0}
   useTime: 0
+  timeAlive: 10
+--- !u!95 &1039663292056581793
+Animator:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1683295097628175152}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 3c45cfe74562b8c4fa1740a2ef5e90f0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0

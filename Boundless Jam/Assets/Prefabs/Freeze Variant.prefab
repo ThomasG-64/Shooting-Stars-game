@@ -12,6 +12,36 @@ PrefabInstance:
       propertyPath: m_Name
       value: Freeze Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_SpriteTilingProperty.border.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_SpriteTilingProperty.border.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_SpriteTilingProperty.border.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_SpriteTilingProperty.border.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 0.39
+      objectReference: {fileID: 0}
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -70,18 +100,24 @@ PrefabInstance:
     - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Color.r
-      value: 0.2687344
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Color.g
-      value: 0.9339623
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Color.b
-      value: 0.9339623
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 35f667b0813e0934193d6ef6100b0d32,
+        type: 3}
     - target: {fileID: 9028867396327532956, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: Freeze
