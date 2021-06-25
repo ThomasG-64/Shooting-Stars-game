@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Powerup : MonoBehaviour
 {
@@ -9,31 +10,53 @@ public class Powerup : MonoBehaviour
     public bool Freeze;
     [HideInInspector] public GameObject gameManager;
     [HideInInspector] public GameObject powerUpSpawner;
+    [HideInInspector] public GameObject powerBarIcon;
+    [HideInInspector] public GameObject powerBarFill;
+    [HideInInspector] public GameObject player;
+    [HideInInspector] public Slider powerBar;
     public float useTime;
     public float timeAlive;
+    public Sprite fillSprite;
+    bool used = false;
+    public float despawnRadius;
+
     Animator animator;
     // Start is called before the first frame update
     void Start()
     {
         gameManager = GameObject.Find("Game Manager");
         powerUpSpawner = GameObject.Find("Power Up Spawner");
+        powerBarFill = GameObject.Find("Fill");
+        powerBarIcon = GameObject.Find("Icon");
+        player = GameObject.Find("Player");
         animator = this.gameObject.GetComponent<Animator>();
+        powerBar = GameObject.Find("Power Up Timer Bar").GetComponent<Slider>();
     }
     void Awake()
     {
-        Destroy(this.gameObject, timeAlive);
+
     }
     // Update is called once per frame
     void Update()
     {
-        
+        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
+        if (timeAlive <= 0 && distanceToPlayer > despawnRadius && used == false)
+        {
+            Destroy(this.gameObject);
+            powerUpSpawner.GetComponent<PowerUpSpawner>().spawning = true;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+            used = true;
             animator.SetTrigger("Use");
+            powerBarIcon.GetComponent<Image>().sprite = this.gameObject.GetComponent<SpriteRenderer>().sprite;
+            powerBarFill.GetComponent<Image>().sprite = fillSprite;
+            
+
             if (Healthpack)
             {
                 collision.gameObject.GetComponent<Player>().health += 1;
@@ -46,6 +69,7 @@ public class Powerup : MonoBehaviour
                 gameManager.GetComponent<GameManagement>().frozen = true;
                 gameManager.GetComponent<GameManagement>().usingPower = true;
                 gameManager.GetComponent<GameManagement>().powerUpTime = useTime;
+                powerBar.maxValue = useTime;
                 Destroy(this.gameObject);
                 
             }
@@ -55,5 +79,10 @@ public class Powerup : MonoBehaviour
             }
             
         }
+    }
+
+    void FixedUpdate()
+    {
+        timeAlive -= 0.02F;
     }
 }

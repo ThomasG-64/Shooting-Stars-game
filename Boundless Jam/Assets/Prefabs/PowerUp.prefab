@@ -149,8 +149,14 @@ MonoBehaviour:
   Freeze: 0
   gameManager: {fileID: 0}
   powerUpSpawner: {fileID: 0}
+  powerBarIcon: {fileID: 0}
+  powerBarFill: {fileID: 0}
+  player: {fileID: 0}
+  powerBar: {fileID: 0}
   useTime: 0
   timeAlive: 10
+  fillSprite: {fileID: 0}
+  despawnRadius: 3.5
 --- !u!95 &1039663292056581793
 Animator:
   serializedVersion: 3

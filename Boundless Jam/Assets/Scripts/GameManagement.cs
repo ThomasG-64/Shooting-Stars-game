@@ -17,7 +17,9 @@ public class GameManagement : MonoBehaviour
 
     [HideInInspector] public GameObject powerUpSpawner;
     [HideInInspector] public float powerUpTime;
-    [HideInInspector] public Text powerUpTimeText;
+    [HideInInspector] public GameObject powerBarFill;
+    [HideInInspector] public GameObject powerBarIcon;
+    [HideInInspector] public Slider powerBar;
     public bool usingPower = false;
     [HideInInspector] public bool frozen = false;
     
@@ -28,15 +30,17 @@ public class GameManagement : MonoBehaviour
         gameRunning = true;
         player = GameObject.Find("Main Ship");
         scoreText = GameObject.Find("Score Text").GetComponent<Text>();
-        powerUpTimeText = GameObject.Find("Time Text").GetComponent<Text>();
         powerUpSpawner = GameObject.Find("Power Up Spawner");
+        powerBarFill = GameObject.Find("Fill");
+        powerBarIcon = GameObject.Find("Icon");
+        powerBar = GameObject.Find("Power Up Timer Bar").GetComponent<Slider>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        powerBar.value = powerUpTime;
         scoreText.text = "Score: " + score.ToString();
-        powerUpTimeText.text = "Power Up Time: " + powerUpTime.ToString();
         if (scoreTimePassed >= 1 && gameRunning)
         {
             scoreTimePassed = 0.0F;
@@ -48,6 +52,16 @@ public class GameManagement : MonoBehaviour
             frozen = false;
             usingPower = false;
             powerUpSpawner.GetComponent<PowerUpSpawner>().spawning = true;
+        }
+
+        if (usingPower == false)
+        {
+            powerUpTime = 0.0F;
+            powerBarIcon.GetComponent<Image>().color = new Color(255, 255, 255, 0);
+        }
+        else
+        {
+            powerBarIcon.GetComponent<Image>().color = new Color(255, 255, 255, 255);
         }
     }
 
