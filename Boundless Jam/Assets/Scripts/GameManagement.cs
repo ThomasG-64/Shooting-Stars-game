@@ -14,7 +14,9 @@ public class GameManagement : MonoBehaviour
     [HideInInspector] public Text scoreText;
     public int scorePerSecond;
     float scoreTimePassed = 0.0F;
-
+    public bool Rocket = false;
+    public bool Shield = false;
+    public bool Spikes = false;
     [HideInInspector] public GameObject powerUpSpawner;
     [HideInInspector] public float powerUpTime;
     [HideInInspector] public GameObject powerBarFill;
@@ -53,7 +55,9 @@ public class GameManagement : MonoBehaviour
             frozen = false;
             multiplier = 1;
             usingPower = false;
+            Rocket = false;
             powerUpSpawner.GetComponent<PowerUpSpawner>().spawning = true;
+            
         }
 
         if (usingPower == false)

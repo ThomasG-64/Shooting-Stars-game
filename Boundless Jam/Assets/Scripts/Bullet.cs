@@ -53,5 +53,10 @@ public class Bullet : MonoBehaviour
             collision.gameObject.GetComponent<Animator>().SetInteger("Health", collision.gameObject.GetComponent<Player>().health);
             Destroy(gameObject, 0f);
         }
+        if (collision.gameObject.CompareTag("Shield") && enemy == true)
+        {
+            Destroy(collision.gameObject, 0f);
+            Destroy(gameObject, 0f);
+        }
     }
 }

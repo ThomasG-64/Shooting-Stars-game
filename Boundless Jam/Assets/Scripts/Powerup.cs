@@ -9,8 +9,7 @@ public class Powerup : MonoBehaviour
     public bool Shield;
     public bool Freeze;
     public bool Multiplier;
-    public bool Shotgun;
-    public bool Bomb;
+    public bool Rocket;
     public bool Spikes;
     [HideInInspector] public GameObject gameManager;
     [HideInInspector] public GameObject powerUpSpawner;
@@ -82,17 +81,29 @@ public class Powerup : MonoBehaviour
                 powerBar.maxValue = useTime;
                 Destroy(this.gameObject);
             }
-            if (Shotgun)
+            if (Rocket)
             {
-
+                gameManager.GetComponent<GameManagement>().Rocket = true;
+                gameManager.GetComponent<GameManagement>().usingPower = true;
+                gameManager.GetComponent<GameManagement>().powerUpTime = useTime;
+                powerBar.maxValue = useTime;
+                Destroy(this.gameObject);
             }
-            if (Bomb)
+            if (Shield)
             {
-
+                gameManager.GetComponent<GameManagement>().Shield = true;
+                gameManager.GetComponent<GameManagement>().usingPower = true;
+                gameManager.GetComponent<GameManagement>().powerUpTime = useTime;
+                powerBar.maxValue = useTime;
+                Destroy(this.gameObject);
             }
             if (Spikes)
             {
-
+                gameManager.GetComponent<GameManagement>().Spikes = true;
+                gameManager.GetComponent<GameManagement>().usingPower = true;
+                gameManager.GetComponent<GameManagement>().powerUpTime = useTime;
+                powerBar.maxValue = useTime;
+                Destroy(this.gameObject);
             }
 
         }
