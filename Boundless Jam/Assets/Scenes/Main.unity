@@ -342,12 +342,17 @@ MonoBehaviour:
   - {fileID: 2693963012462125311, guid: ff3865f6eb4f86e49b1a248b083a044b, type: 3}
   - {fileID: 4016619607864923965, guid: ae3994477c6f09e4a835e483165ad974, type: 3}
   - {fileID: 4016619607864923965, guid: ae3994477c6f09e4a835e483165ad974, type: 3}
-  - {fileID: 2693963012462125311, guid: ff3865f6eb4f86e49b1a248b083a044b, type: 3}
+  - {fileID: 846720524777311281, guid: 91dd324740de94147891730ffa2fd76b, type: 3}
+  - {fileID: 846720524777311281, guid: 91dd324740de94147891730ffa2fd76b, type: 3}
   maxHeight: 3
   maxWidth: 6
-  timeBetweenSpawn: 10
+  timeBetweenSpawn: 3
   timePassed: 0
   spawning: 1
+  lastPowerUp: {fileID: 0}
+  healthPack: {fileID: 2693963012462125311, guid: ff3865f6eb4f86e49b1a248b083a044b,
+    type: 3}
+  newPowerUps: []
 --- !u!1 &503009935
 GameObject:
   m_ObjectHideFlags: 0
@@ -1094,6 +1099,9 @@ MonoBehaviour:
   score: 0
   scoreText: {fileID: 0}
   scorePerSecond: 5
+  Rocket: 0
+  Shield: 0
+  Spikes: 0
   powerUpSpawner: {fileID: 0}
   powerUpTime: 0
   powerBarFill: {fileID: 0}
@@ -1101,6 +1109,7 @@ MonoBehaviour:
   powerBar: {fileID: 0}
   usingPower: 0
   frozen: 0
+  multiplier: 1
 --- !u!4 &1510792562
 Transform:
   m_ObjectHideFlags: 0
@@ -1312,6 +1321,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfcf081d4644a0f49b2eed1c27febfb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rocket: {fileID: 0}
   bullet: {fileID: 7791148439959964494, guid: 7f85d5f03c6924c488be7d1ae7519b9b, type: 3}
   DashDistance: 3.5
   DashSpeed: 8
@@ -1321,6 +1331,7 @@ MonoBehaviour:
   health: 2
   animator: {fileID: 1622102361}
   gameManager: {fileID: 0}
+  Shield: {fileID: 0}
 --- !u!95 &1622102361
 Animator:
   serializedVersion: 3

@@ -22,6 +22,7 @@ public class Powerup : MonoBehaviour
     public Sprite fillSprite;
     bool used = false;
     public float despawnRadius;
+    public GameObject shield;
 
     Animator animator;
     // Start is called before the first frame update
@@ -94,6 +95,8 @@ public class Powerup : MonoBehaviour
                 gameManager.GetComponent<GameManagement>().usingPower = true;
                 gameManager.GetComponent<GameManagement>().powerUpTime = useTime;
                 powerBar.maxValue = useTime;
+                var newShield = Instantiate(shield, collision.gameObject.transform.position, collision.gameObject.transform.rotation);
+                newShield.transform.parent = GameObject.Find("Main Ship").transform;
                 Destroy(this.gameObject);
             }
             if (Spikes)

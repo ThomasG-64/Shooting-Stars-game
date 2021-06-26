@@ -14,12 +14,16 @@ public class Player : MonoBehaviour
     public int health;
     public Animator animator;
     public GameObject gameManager;
-    public GameObject Shield;
     // Start is called before the first frame update
     void Start()
     {
         gameManager = GameObject.Find("Game Manager");
+        
         health = maxHealth;
+        if(PlayerPrefs.GetInt("Spin Speed") == 0)
+        {
+            PlayerPrefs.SetInt("Spin Speed", 100);
+        }
     }
 
     // Update is called once per frame
@@ -34,12 +38,6 @@ public class Player : MonoBehaviour
                 Dashing = false;
                 animator.SetBool("Dashing", false);
             }
-        }
-        if (gameManager.GetComponent<GameManagement>().Shield == true)
-        {
-            
-            var newShield = Instantiate(Shield, this.transform.position, this.transform.rotation);
-            newShield.transform.parent = GameObject.Find("Main Ship").transform;
         }
         
 
