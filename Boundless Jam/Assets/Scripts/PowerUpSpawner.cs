@@ -11,13 +11,18 @@ public class PowerUpSpawner : MonoBehaviour
     Vector3 spawnPos;
     public float timePassed;
     public bool spawning = true;
+    public GameObject lastPowerUp;
+    public GameObject healthPack;
+    public List<GameObject> newPowerUps = new List<GameObject>();
     GameObject gameManager;
+    GameObject player;
     System.Random random = new System.Random();
 
     // Start is called before the first frame update
     void Start()
     {
         gameManager = GameObject.Find("Game Manager");
+        player = GameObject.Find("Main Ship");
     }
 
     // Update is called once per frame
@@ -35,12 +40,16 @@ public class PowerUpSpawner : MonoBehaviour
         int width = random.Next(-maxWidth, maxWidth);
         int height = random.Next(-maxHeight, maxHeight);
         spawnPos = new Vector3(width + this.transform.position.x, height + this.transform.position.y, 0);
-        GameObject powerUp = Instantiate(powerUps[random.Next(0, powerUps.Count)], spawnPos, Quaternion.identity);
+        UpdateList();
+        int randIndex = random.Next(0, newPowerUps.Count);
+        GameObject powerUp = Instantiate(newPowerUps[randIndex], spawnPos, Quaternion.identity);
+        lastPowerUp = newPowerUps[randIndex];
         spawning = false;
         Debug.Log(spawning);
         timePassed = 0.0F;
 
-        
+
+
     }
 
     void FixedUpdate()
@@ -50,5 +59,29 @@ public class PowerUpSpawner : MonoBehaviour
             timePassed += 0.02F;
         }
         
+    }
+
+
+    void UpdateList()
+    {
+        newPowerUps = powerUps;
+
+        foreach (GameObject powerUp in powerUps)
+        {
+            if (powerUp == healthPack && player.GetComponent<Player>().health > 1)
+            {
+                Debug.Log("Don't need health right now");
+                newPowerUps.Remove(powerUp);
+            }
+            else if (powerUp == lastPowerUp)
+            {
+                Debug.Log("Previously used");
+                newPowerUps.Remove(powerUp);
+            }
+            else
+            {
+                Debug.Log("This stays in");
+            }
+        }
     }
 }
