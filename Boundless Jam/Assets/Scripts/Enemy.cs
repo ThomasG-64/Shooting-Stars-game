@@ -76,7 +76,7 @@ public class Enemy : MonoBehaviour
     public void DestroySelf()
     {
         Destroy(this.gameObject);
-        gameManager.GetComponent<GameManagement>().score += pointsValue;
+        gameManager.GetComponent<GameManagement>().score += pointsValue * gameManager.GetComponent<GameManagement>().multiplier;
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -105,7 +105,6 @@ public class Enemy : MonoBehaviour
 
     public void DisableShooting()
     {
-        Debug.Log("I can't shoot");
         canShoot = false;
     }
 }

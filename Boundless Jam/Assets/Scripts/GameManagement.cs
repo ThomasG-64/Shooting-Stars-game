@@ -22,6 +22,7 @@ public class GameManagement : MonoBehaviour
     [HideInInspector] public Slider powerBar;
     public bool usingPower = false;
     [HideInInspector] public bool frozen = false;
+    public int multiplier = 1;
     
 
     // Start is called before the first frame update
@@ -50,6 +51,7 @@ public class GameManagement : MonoBehaviour
         if (powerUpTime <= 0.0F && usingPower == true)
         {
             frozen = false;
+            multiplier = 1;
             usingPower = false;
             powerUpSpawner.GetComponent<PowerUpSpawner>().spawning = true;
         }

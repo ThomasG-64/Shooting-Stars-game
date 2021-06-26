@@ -8,6 +8,10 @@ public class Powerup : MonoBehaviour
     public bool Healthpack;
     public bool Shield;
     public bool Freeze;
+    public bool Multiplier;
+    public bool Shotgun;
+    public bool Bomb;
+    public bool Spikes;
     [HideInInspector] public GameObject gameManager;
     [HideInInspector] public GameObject powerUpSpawner;
     [HideInInspector] public GameObject powerBarIcon;
@@ -32,10 +36,7 @@ public class Powerup : MonoBehaviour
         animator = this.gameObject.GetComponent<Animator>();
         powerBar = GameObject.Find("Power Up Timer Bar").GetComponent<Slider>();
     }
-    void Awake()
-    {
 
-    }
     // Update is called once per frame
     void Update()
     {
@@ -73,11 +74,27 @@ public class Powerup : MonoBehaviour
                 Destroy(this.gameObject);
                 
             }
-            if (Shield)
+            if (Multiplier)
             {
-                
+                gameManager.GetComponent<GameManagement>().multiplier = 2;
+                gameManager.GetComponent<GameManagement>().usingPower = true;
+                gameManager.GetComponent<GameManagement>().powerUpTime = useTime;
+                powerBar.maxValue = useTime;
+                Destroy(this.gameObject);
             }
-            
+            if (Shotgun)
+            {
+
+            }
+            if (Bomb)
+            {
+
+            }
+            if (Spikes)
+            {
+
+            }
+
         }
     }
 

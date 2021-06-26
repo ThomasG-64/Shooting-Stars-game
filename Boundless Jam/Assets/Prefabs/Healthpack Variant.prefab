@@ -88,5 +88,10 @@ PrefabInstance:
       propertyPath: Healthpack
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9028867396327532956, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: useTime
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 324c19eb657fde1468756102f3b0c459, type: 3}
