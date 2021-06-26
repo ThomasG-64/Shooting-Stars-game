@@ -17,6 +17,11 @@ public class Settings : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        if (PlayerPrefs.GetInt("Spin Speed") == 0)
+        {
+            PlayerPrefs.SetInt("Spin Speed", 100);
+        }
+
         spinSpeedSlider.value = PlayerPrefs.GetInt("Spin Speed");
         volumeSlider.value = PlayerPrefs.GetFloat("Volume");
         if (PlayerPrefs.GetInt("Spin Speed") == 0)
