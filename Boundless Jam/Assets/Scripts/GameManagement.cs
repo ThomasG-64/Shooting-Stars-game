@@ -56,6 +56,8 @@ public class GameManagement : MonoBehaviour
             multiplier = 1;
             usingPower = false;
             Rocket = false;
+            Spikes = false;
+            Shield = false
             powerUpSpawner.GetComponent<PowerUpSpawner>().spawning = true;
             
         }
