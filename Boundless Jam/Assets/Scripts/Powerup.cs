@@ -39,8 +39,7 @@ public class Powerup : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float distanceToPlayer = Vector2.Distance(transform.position, player.transform.position);
-        if (timeAlive <= 0 && distanceToPlayer > despawnRadius && used == false)
+        if (timeAlive <= 0 && used == false)
         {
             Destroy(this.gameObject);
             powerUpSpawner.GetComponent<PowerUpSpawner>().spawning = true;
