@@ -585,7 +585,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 018bb96edd3962848b463f4f223ef767, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: Menu
+  sceneName: Settings
 --- !u!1 &777453094
 GameObject:
   m_ObjectHideFlags: 0
