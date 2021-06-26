@@ -19,6 +19,37 @@ public class Button : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
     }
 
+    void Update()
+    {
+        if (Input.GetKeyDown("space"))
+        {
+            Press();
+        }
+        if (Input.GetKeyUp("space"))
+        {
+            Release();
+        }
+    }
+
+    public void Press()
+    {
+        buttonPressed = true;
+        holdTime = 0.00F;
+    }
+
+    public void Release()
+    {
+        buttonPressed = false;
+        if (holdTime <= minHoldTime)
+        {
+            Click();
+        }
+        else
+        {
+            HoldRelease();
+        }
+    }
+
     public void OnPointerDown(PointerEventData eventData)
     {
         buttonPressed = true;
