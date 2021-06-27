@@ -42,6 +42,16 @@ PrefabInstance:
       propertyPath: m_SpriteTilingProperty.oldSize.y
       value: 0.39
       objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Size.x
+      value: 0.54713964
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 0.49152696
+      objectReference: {fileID: 0}
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_LocalPosition.x

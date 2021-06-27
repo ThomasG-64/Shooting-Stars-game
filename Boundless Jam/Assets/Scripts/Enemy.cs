@@ -19,10 +19,12 @@ public class Enemy : MonoBehaviour
     float timePassed;
     public Animator animator;
     public Color frozenColor;
+    public AudioSource explosionSound;
  
     // Start is called before the first frame update
     void Awake()
     {
+        explosionSound.volume = PlayerPrefs.GetFloat("Effects Volume");
         gameManager = GameObject.Find("Game Manager");
         player = GameObject.Find("Main Ship");
         animator = this.gameObject.GetComponent<Animator>();
@@ -82,12 +84,18 @@ public class Enemy : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
  
-        if (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Shield"))
+        if (collision.gameObject.CompareTag("Player"))
         {
             collision.gameObject.GetComponent<Player>().health -= 1;
             collision.gameObject.GetComponent<Animator>().SetInteger("Health", collision.gameObject.GetComponent<Player>().health);
             health = 0;
             animator.SetInteger("Health", health);
+        }
+
+        if (collision.gameObject.CompareTag("Shield"))
+        {
+            Destroy(collision.gameObject);
+            DestroySelf();
         }
     }
 
@@ -106,5 +114,10 @@ public class Enemy : MonoBehaviour
     public void DisableShooting()
     {
         canShoot = false;
+    }
+
+    public void ExplodeSound()
+    {
+        explosionSound.Play();
     }
 }

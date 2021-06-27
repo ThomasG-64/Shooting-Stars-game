@@ -7,11 +7,13 @@ public class Rocket : MonoBehaviour
     private GameObject[] multipleEnemies;
     public float speed;
     public float BoomRadius;
+    public float KillRadius;
     private Animator anim;
     public GameObject gameManager;
     public GameObject Player;
     public Transform closestEnemy;
     public bool enemyContact;
+    public AudioSource explosionSound;
     // Start is called before the first frame update
     void Start()
     {
@@ -19,6 +21,7 @@ public class Rocket : MonoBehaviour
     }
     void Awake()
     {
+        explosionSound.volume = PlayerPrefs.GetFloat("Effects Volume");
         Player = GameObject.Find("Main Ship");
         gameManager = GameObject.Find("Game Manager");
         anim = GetComponent<Animator>();
@@ -37,13 +40,12 @@ public class Rocket : MonoBehaviour
         {
             speed = 0.0F;
         }
-        float distanceToEnemy = Vector3.Distance(transform.position, closestEnemy.transform.position);
+        float distanceToEnemy = Vector2.Distance(transform.position, closestEnemy.transform.position);
 
         if (distanceToEnemy <= BoomRadius && gameManager.GetComponent<GameManagement>().frozen == false)
         {
-            anim.SetBool("Boom", true);
-            speed = 0.5f;
-            Destroy(gameObject, 0.4f);
+            anim.SetTrigger("Boom");
+            speed = 0.00F;
         }
     }
     public Transform getClosestEnemy()
@@ -55,7 +57,7 @@ public class Rocket : MonoBehaviour
         {
             float CurrentDistance;
             CurrentDistance = Vector2.Distance(transform.position, go.transform.position);
-                if (CurrentDistance < ClosestDistance)
+            if (CurrentDistance < ClosestDistance)
             {
                 ClosestDistance = CurrentDistance;
                 trans = go.transform;
@@ -63,13 +65,46 @@ public class Rocket : MonoBehaviour
         }
         return trans;
     }
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
 
-        if (collision.gameObject.CompareTag("Enemy"))
+    public void DestroySelf()
+    {
+        Destroy(this.gameObject);
+    }
+
+    public void DestroyEnemies()
+    {
+        multipleEnemies = GameObject.FindGameObjectsWithTag("Enemy");
+        foreach (GameObject enemy in multipleEnemies)
         {
-            collision.gameObject.GetComponent<Enemy>().health -= 1;
-            collision.gameObject.GetComponent<Animator>().SetInteger("Health", collision.gameObject.GetComponent<Enemy>().health);
+            float distance = Vector2.Distance(transform.position, enemy.transform.position);
+            if (distance <= KillRadius)
+            {
+                enemy.GetComponent<Enemy>().health = 0;
+                enemy.GetComponent<Animator>().SetInteger("Health", enemy.GetComponent<Enemy>().health);
+            }
         }
     }
+
+    public void SlowEnemies()
+    {
+        multipleEnemies = GameObject.FindGameObjectsWithTag("Enemy");
+        foreach (GameObject enemy in multipleEnemies)
+        {
+            float distance = Vector2.Distance(transform.position, enemy.transform.position);
+            if (distance <= BoomRadius)
+            {
+                enemy.GetComponent<Enemy>().speed /= 3;
+            }
+            else
+            {
+                Debug.Log(distance);
+            }
+        }
+    }
+
+    public void ExplosionSound()
+    {
+        explosionSound.Play();
+    }
+    
 }

@@ -12,6 +12,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rocket Variant
       objectReference: {fileID: 0}
+<<<<<<< Updated upstream
+=======
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_SpriteTilingProperty.border.x
@@ -35,17 +37,38 @@ PrefabInstance:
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 0.15
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 0.28
+      value: 0.52
       objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Offset.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Offset.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Size.x
+      value: 0.2555431
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 0.3358295
+      objectReference: {fileID: 0}
+>>>>>>> Stashed changes
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 1.548
       objectReference: {fileID: 0}
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
@@ -97,31 +120,50 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Color.g
-      value: 0.74509805
+      value: 0.1054201
       objectReference: {fileID: 0}
     - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Color.b
-      value: 0.74509805
+      value: 0.1054201
       objectReference: {fileID: 0}
     - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Color.r
-      value: 0.74509805
+      value: 0.9716981
       objectReference: {fileID: 0}
+<<<<<<< Updated upstream
+=======
     - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 332164431ad1bf648a7b6a2de4600b9e,
+      objectReference: {fileID: 21300000, guid: aa06c5cf5e73a6246932b5d6a8b57b9d,
         type: 3}
+>>>>>>> Stashed changes
     - target: {fileID: 9028867396327532956, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: Rocket
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9028867396327532956, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: fillSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: de409ceede5642442aadfd528cb2f3ff,
+        type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 324c19eb657fde1468756102f3b0c459, type: 3}
