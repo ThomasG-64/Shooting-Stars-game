@@ -10,7 +10,7 @@ PrefabInstance:
     - target: {fileID: 1683295097628175152, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Name
-      value: Multiplier
+      value: Multiplier Variant
       objectReference: {fileID: 0}
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
@@ -45,32 +45,32 @@ PrefabInstance:
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Offset.y
-      value: 0.009069324
+      value: 0.012292862
       objectReference: {fileID: 0}
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Size.y
-      value: 0.46865284
+      value: 0.5395707
       objectReference: {fileID: 0}
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Offset.x
-      value: -0.0068020374
+      value: -0.0132472515
       objectReference: {fileID: 0}
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Size.x
-      value: 0.4400318
+      value: 0.5560466
       objectReference: {fileID: 0}
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -3.48
       objectReference: {fileID: 0}
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 2.09
       objectReference: {fileID: 0}
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}

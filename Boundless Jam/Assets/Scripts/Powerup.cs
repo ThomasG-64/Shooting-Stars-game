@@ -22,11 +22,17 @@ public class Powerup : MonoBehaviour
     public Sprite fillSprite;
     bool used = false;
     public float despawnRadius;
+<<<<<<< Updated upstream
+=======
+    public GameObject shield;
+    public AudioSource powerUpSound;
+>>>>>>> Stashed changes
 
     Animator animator;
     // Start is called before the first frame update
     void Start()
     {
+        powerUpSound.volume = PlayerPrefs.GetFloat("Effects Volume");
         gameManager = GameObject.Find("Game Manager");
         powerUpSpawner = GameObject.Find("Power Up Spawner");
         powerBarFill = GameObject.Find("Fill");
@@ -34,6 +40,7 @@ public class Powerup : MonoBehaviour
         player = GameObject.Find("Player");
         animator = this.gameObject.GetComponent<Animator>();
         powerBar = GameObject.Find("Power Up Timer Bar").GetComponent<Slider>();
+
     }
 
     // Update is called once per frame
@@ -54,7 +61,7 @@ public class Powerup : MonoBehaviour
             animator.SetTrigger("Use");
             powerBarIcon.GetComponent<Image>().sprite = this.gameObject.GetComponent<SpriteRenderer>().sprite;
             powerBarFill.GetComponent<Image>().sprite = fillSprite;
-            
+            powerUpSound.Play();
 
             if (Healthpack)
             {
@@ -94,6 +101,12 @@ public class Powerup : MonoBehaviour
                 gameManager.GetComponent<GameManagement>().usingPower = true;
                 gameManager.GetComponent<GameManagement>().powerUpTime = useTime;
                 powerBar.maxValue = useTime;
+<<<<<<< Updated upstream
+=======
+                var newShield = Instantiate(shield, collision.gameObject.transform.position, collision.gameObject.transform.rotation);
+                newShield.transform.parent = GameObject.Find("Main Ship").transform;
+                gameManager.GetComponent<GameManagement>().shieldObject = newShield;
+>>>>>>> Stashed changes
                 Destroy(this.gameObject);
             }
             if (Spikes)

@@ -42,6 +42,26 @@ PrefabInstance:
       propertyPath: m_SpriteTilingProperty.oldSize.y
       value: 0.4
       objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Offset.x
+      value: 0.016918913
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Offset.y
+      value: 0.030623764
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Size.x
+      value: 0.539083
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 0.49636233
+      objectReference: {fileID: 0}
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_RootOrder
@@ -61,6 +81,26 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -5.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.78
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}

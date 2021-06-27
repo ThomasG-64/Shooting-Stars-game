@@ -7,23 +7,27 @@ using UnityEngine.SceneManagement;
 public class Settings : MonoBehaviour
 {
     public Slider spinSpeedSlider;
-    public Slider volumeSlider;
+    public Slider musicVolumeSlider;
+    public Slider effectsVolumeSlider;
     public int spinSpeed;
-    public float volume;
+    public float musicVolume;
+    public float effectsVolume;
     public bool buttonPressed;
     public float holdTime = 0.00F;
     public float minHoldTime = 0.15F;
+    public AudioSource music;
 
     // Start is called before the first frame update
     void Start()
     {
-        if (PlayerPrefs.GetInt("Spin Speed") == 0)
-        {
-            PlayerPrefs.SetInt("Spin Speed", 100);
-        }
-
+        music.Play();
         spinSpeedSlider.value = PlayerPrefs.GetInt("Spin Speed");
+<<<<<<< Updated upstream
         volumeSlider.value = PlayerPrefs.GetFloat("Volume");
+=======
+        musicVolumeSlider.value = PlayerPrefs.GetFloat("Music Volume");
+        effectsVolumeSlider.value = PlayerPrefs.GetFloat("Effects Volume");
+>>>>>>> Stashed changes
     }
 
     void FixedUpdate()
@@ -37,8 +41,10 @@ public class Settings : MonoBehaviour
 
     void Update()
     {
+        
         spinSpeed = (int)spinSpeedSlider.value;
-        volume = volumeSlider.value;
+        musicVolume = musicVolumeSlider.value;
+        effectsVolume = effectsVolumeSlider.value;
 
         if (Input.GetKeyDown("space"))
         {
@@ -74,9 +80,15 @@ public class Settings : MonoBehaviour
     public void BackToMenu()
     {
         PlayerPrefs.SetInt("Spin Speed", spinSpeed);
-        PlayerPrefs.SetFloat("Volume", volume);
+        PlayerPrefs.SetFloat("Music Volume", musicVolume);
+        PlayerPrefs.SetFloat("Effects Volume", effectsVolume);
+        PlayerPrefs.SetInt("Edited Settings", 1);
         Debug.Log("Back to menu");
         SceneManager.LoadScene("Menu");
     }
 
+    public void UpdateMusicVolume()
+    {
+        music.volume = PlayerPrefs.GetFloat("Music Volume");
+    }
 }

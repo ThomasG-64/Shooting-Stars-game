@@ -8,11 +8,21 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+<<<<<<< Updated upstream:Boundless Jam/Assets/Prefabs/Rocket.prefab
   - component: {fileID: 5177715486750224101}
   - component: {fileID: 7171398715479395499}
   - component: {fileID: 1062846657162809539}
   - component: {fileID: 1825373161680256368}
   - component: {fileID: 8464684513771211089}
+=======
+  - component: {fileID: 1297495176610114581}
+  - component: {fileID: 1297495176610114580}
+  - component: {fileID: 1297495176610114583}
+  - component: {fileID: 1297495176610114582}
+  - component: {fileID: 1297495176610114569}
+  - component: {fileID: 1297495176610114568}
+  - component: {fileID: 5435517459049746367}
+>>>>>>> Stashed changes:Boundless Jam/Assets/Prefabs/Rocket 1.prefab
   m_Layer: 0
   m_Name: bullet 1
   m_TagString: Bullet
@@ -92,6 +102,7 @@ BoxCollider2D:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8474972272114200041}
   m_Enabled: 1
+<<<<<<< Updated upstream:Boundless Jam/Assets/Prefabs/Rocket.prefab
   m_Density: 1
   m_Material: {fileID: 0}
   m_IsTrigger: 1
@@ -111,6 +122,21 @@ BoxCollider2D:
   m_Size: {x: 0.19258556, y: 0.16724339}
   m_EdgeRadius: 0
 --- !u!50 &1825373161680256368
+=======
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6445804f287b7544abef48b21ba6c64a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 15
+  BoomRadius: 1.75
+  KillRadius: 2
+  gameManager: {fileID: 0}
+  Player: {fileID: 0}
+  closestEnemy: {fileID: 0}
+  enemyContact: 0
+  explosionSound: {fileID: 5435517459049746367}
+--- !u!50 &1297495176610114582
+>>>>>>> Stashed changes:Boundless Jam/Assets/Prefabs/Rocket 1.prefab
 Rigidbody2D:
   serializedVersion: 4
   m_ObjectHideFlags: 0
@@ -139,9 +165,118 @@ MonoBehaviour:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8474972272114200041}
   m_Enabled: 1
+<<<<<<< Updated upstream:Boundless Jam/Assets/Prefabs/Rocket.prefab
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ee862f9bb5180044aa3bec26da45ef23, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: 0
   speed: 20
+=======
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a1974e63370421849beed50fb1f68772, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!82 &5435517459049746367
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1297495176610114571}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 16832ca6a123a58498040e92428d499d, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+>>>>>>> Stashed changes:Boundless Jam/Assets/Prefabs/Rocket 1.prefab

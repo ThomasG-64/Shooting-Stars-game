@@ -10,6 +10,14 @@ public class Menu : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        //Default settings
+        if (PlayerPrefs.GetInt("Edited Settings") == 0)
+        {
+            PlayerPrefs.SetInt("Spin Speed", 100);
+            PlayerPrefs.SetFloat("Music Volume", 0.20F);
+            PlayerPrefs.SetFloat("Effects Volume", 0.70F);
+        }
+
         selection = planets[selectionIndex];
         foreach (GameObject planet in planets)
         {

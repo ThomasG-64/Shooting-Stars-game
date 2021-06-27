@@ -35,17 +35,17 @@ PrefabInstance:
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
-      value: 0.13
+      value: 0.58
       objectReference: {fileID: 0}
     - target: {fileID: 1900173552074689529, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
-      value: 0.16
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -1.392
       objectReference: {fileID: 0}
     - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
@@ -97,16 +97,44 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+<<<<<<< Updated upstream
+=======
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6213926525634623442, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2
+      objectReference: {fileID: 0}
+>>>>>>> Stashed changes
     - target: {fileID: 7053460802711112477, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 49aeae183ed21234db7c237652cce6ad,
+      objectReference: {fileID: 21300000, guid: bc4c47627f55c3d48af754da7a7fde31,
         type: 3}
     - target: {fileID: 9028867396327532956, guid: 324c19eb657fde1468756102f3b0c459,
         type: 3}
       propertyPath: Shield
       value: 1
       objectReference: {fileID: 0}
+<<<<<<< Updated upstream
+=======
+    - target: {fileID: 9028867396327532956, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: shield
+      value: 
+      objectReference: {fileID: 6217879669166246336, guid: f02f6bf055766a24393076bdd1c42532,
+        type: 3}
+    - target: {fileID: 9028867396327532956, guid: 324c19eb657fde1468756102f3b0c459,
+        type: 3}
+      propertyPath: fillSprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 6efbeb000dd5abd4eb83a40e439ff507,
+        type: 3}
+>>>>>>> Stashed changes
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 324c19eb657fde1468756102f3b0c459, type: 3}
